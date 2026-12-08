@@ -1,0 +1,82 @@
+FOTOBOT VISUAL — VEJA O ROBÔ TRABALHANDO NO WINDOWS
+
+1. Extraia todos os arquivos do ZIP para uma pasta.
+2. Instale Python 3.10 ou superior: https://www.python.org/downloads/
+3. Clique duas vezes em INSTALAR_E_ABRIR.bat. A primeira instalação
+   baixa as bibliotecas e o navegador Chromium do Playwright.
+   Aguarde até o painel aparecer. É necessário acesso à internet.
+4. Selecione a sua planilha XLSX, XLSM ou CSV e a pasta de destino.
+5. Ajuste o tempo para observar cada etapa (1 a 8 segundos).
+6. Clique em Iniciar pesquisa.
+
+O QUE VOCÊ VAI VER
+- O aplicativo padrão do Windows (Excel, LibreOffice etc.) abrir a
+  planilha. É necessário que uma aplicação esteja associada ao arquivo.
+- O Google Chrome em modo visitante solicitado (--guest), pesquisando
+  no Google com
+  site:dominio-oficial e abrindo a página oficial do produto.
+- A foto original da página oficial; se não houver foto válida,
+  pesquisa no Google Imagens e, se necessário, páginas indexadas.
+- A imagem candidata exibida numa aba antes de gravar o JPG.
+- O download, a validação e o caminho da foto real no painel.
+- A mesma aba do navegador mostrando a foto JPG que acabou de ser salva.
+- O Explorador abrindo a pasta ao mudar de marca, e selecionando cada
+  arquivo salvo se a opção correspondente estiver marcada.
+- O relatório final em CSV e os arquivos nas respectivas pastas.
+
+O robô não usa o Excel para automatizar a leitura: ele abre o arquivo
+na tela e lê a cópia original com openpyxl. Não altera a planilha.
+As fotos são baixadas diretamente pelo Python, e o arquivo salvo é
+exibido no navegador e selecionado no Explorer. Não é um download
+manual pelo botão do navegador. Os aplicativos podem se sobrepor;
+use Alt+Tab para alternar se necessário. Para evitar muitas janelas
+do Explorador, desmarque "Mostrar cada imagem salva".
+
+PLANILHA
+Abra modelo.xlsx no Excel, com as colunas Marca | Produto | Código.
+O código é opcional. A marca pode também aparecer no nome do produto
+ou na aba. A ordem é Avon, Eudora, Natura, O Boticário, QDB, O.U.I.
+QDB fica na subpasta O Boticário/QDB.
+Por padrão, lê a primeira aba (Página1 na planilha fornecida), com
+287 produtos distintos. Marque Ler todas as abas para incluir as
+demais (428 produtos distintos); duplicados exatos são removidos.
+O robô lê todas as linhas de produtos, inclusive estoque zero.
+Arquivos XLS antigos devem ser convertidos para XLSX.
+Linhas sem marca reconhecida ficam indicadas no relatório para revisão.
+
+FOTOS E RELATÓRIO
+O arquivo é salvo como JPG com até 2200 pixels, fundo branco quando
+a imagem original tem transparência. O nome da foto incorpora o
+produto, código e identificador curto para evitar colisões.
+Ao executar novamente, fotos válidas já existentes são puladas.
+O relatório CSV registra marca, nome, código, status, caminho e fontes.
+O botão Parar interrompe após a etapa em curso.
+
+LIMITAÇÕES
+O navegador e a busca precisam funcionar no seu PC. A pesquisa depende
+do Google e dos sites oficiais, cujas páginas podem mudar. Se houver verificação, consentimento
+ou impedimento, o programa aguarda até 5 minutos para você resolver
+a verificação manualmente, sem novas pesquisas. Se não conseguir,
+interrompe e registra o motivo.
+O modo visitante não impede o Google de identificar automação.
+Ele não resolve CAPTCHA e não contorna bloqueios.
+O Chrome instalado no Windows é preferido. Se o modo visitante não
+conseguir abrir ou controlar a aba inicial (erro Target.createTarget),
+o robô tenta o Chrome em perfil temporário isolado; depois o Chromium
+em perfil temporário, se necessário. Usa uma única aba para evitar a
+incompatibilidade. Não reutiliza seu perfil pessoal nem altera cookies.
+A seleção é textual e verifica a marca e o volume quando disponível.
+Revise se embalagem, variante, volume e direitos de uso correspondem
+ao seu catálogo antes de usar as fotos comercialmente.
+O navegador é fechado depois da execução. As fotos e Excel ficam
+disponíveis nas respectivas pastas.
+
+PARA ABRIR OUTRAS VEZES
+Clique em ABRIR.bat.
+
+PELO VS CODE (opcional)
+python -m pip install -r requirements.txt
+python -m playwright install chromium
+python robo.py
+
+Documentação: https://playwright.dev/python/docs/library
